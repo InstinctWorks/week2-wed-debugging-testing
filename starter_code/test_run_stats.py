@@ -26,6 +26,37 @@ class TestMedian(unittest.TestCase):
 
     # TODO: even count (BUG-1)    TODO: empty list (BUG-7)    TODO: input list not changed
 
+    def test_even_count_averages_two_middle_values(self):
+        # Arrange
+        values = [4, 1, 3, 2]
+
+        # Act
+        result = run_stats.median(values)
+
+        # Assert
+        self.assertAlmostEqual(result, 2.5)
+
+
+    def test_empty_list_raises_value_error(self):
+        # Arrange
+        values = []
+
+        # Act & Assert
+        with self.assertRaises(ValueError):
+            run_stats.median(values)
+
+
+    def test_input_list_is_not_modified(self):
+            # Arrange
+            values = [4, 1, 3, 2]
+            original = values.copy()
+    
+            # Act
+            run_stats.median(values)
+    
+            # Assert
+            self.assertEqual(values, original)
+
 
 class TestSlowest(unittest.TestCase):
     pass
