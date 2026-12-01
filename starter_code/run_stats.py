@@ -146,4 +146,7 @@ def summarise_run(results, durations):
         "slowest_ms": slowest(durations, 3),
         "latest_ms": durations[-1] if durations else None,
     }
+
+    logger.info("Run %s summarized: %d results across %d suites", summary["run_id"], summary["total"], len(summary["by_suite"]))
+
     return summary

@@ -10,6 +10,7 @@ Usage (from the starter_code folder):
 You may edit this file. Add your breakpoint() calls to run_stats.py instead.
 """
 import sys
+import logging
 
 import run_stats
 
@@ -68,6 +69,31 @@ def main(argv):
     # ---- Part B: configure logging HERE (the entry point), not inside run_stats.py ----
     # TODO (Part B): set up console (INFO) + file (DEBUG, run_report.log) handlers.
 
+    app_logger = logging.getLogger("run_stats")
+    app_logger.setLevel(logging.DEBUG)
+
+    if not app_logger.handlers:
+        console = logging.StreamHandler(sys.stdout)
+        console.setLevel(logging.INFO)
+
+        file_handler = logging.FileHandler(
+            "run_report.log", encoding="utf-8"
+        )
+        file_handler.setLevel(logging.DEBUG)
+
+        formatter = logging.Formatter(
+            "%(asctime)s - %(levelname)s - %(name)s - %(message)s"
+        )
+
+        console.setFormatter(formatter)
+        file_handler.setFormatter(formatter)
+
+        app_logger.addHandler(console)
+        app_logger.addHandler(file_handler)
+
+    app_logger.propagate = False
+
+    # Original 
     if len(argv) > 1:
         number = int(argv[1])
         print(f"BUG-{number}: {TICKETS[number].__doc__}")
